@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <h1 class="title">Todo</h1>
+          <p class="subtitle">一个简单的待办清单</p>
+        </div>
+        <div class="stats" id="stats" aria-live="polite"></div>
+      </header>
+
+      <main class="panel">
+        <form id="todo-form" class="add" autocomplete="off">
+          <label class="sr-only" for="todo-input">新增待办</label>
+          <input
+            id="todo-input"
+            name="todo"
+            class="input"
+            placeholder="输入待办内容，回车添加…"
+            maxlength="120"
+            required
+          />
+          <button class="btn btn-primary" type="submit">添加</button>
+        </form>
+
+        <section class="toolbar" aria-label="过滤与操作">
+          <div class="filters" role="tablist" aria-label="过滤">
+            <button class="chip is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              全部
+            </button>
+            <button class="chip" type="button" data-filter="active" role="tab" aria-selected="false">
+              进行中
+            </button>
+            <button class="chip" type="button" data-filter="done" role="tab" aria-selected="false">
+              已完成
+            </button>
+          </div>
+
+          <div class="actions">
+            <button id="clear-done" class="btn btn-ghost" type="button" disabled>清空已完成</button>
+          </div>
+        </section>
+
+        <section class="list" aria-label="待办列表">
+          <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+          <div id="empty" class="empty" hidden>
+            <div class="empty-title">暂无待办</div>
+            <div class="empty-subtitle">添加一个任务开始吧</div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="hint">提示：双击内容可快速编辑；Enter 保存，Esc 取消。</span>
+      </footer>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
